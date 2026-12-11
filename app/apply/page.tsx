@@ -155,6 +155,23 @@ export default function ApplyPage() {
         ))}
       </nav>
 
+      <div className="mt-8 flex flex-col gap-4 rounded-2xl border-2 border-[#0b3a75] p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="text-lg font-bold">외상간호 시뮬레이션 교수자 교육 · 회차 신청과 확정 확인</p>
+          <p className="mt-1 text-sm leading-6 text-slate-600">
+            회차별 잔여석을 확인해 신청하고 입금 확정 상태를 조회합니다. 시연용 화면이므로 실제 개인정보는 입력하지 마세요.
+          </p>
+        </div>
+        <a
+          href="https://dpulse-cis.vercel.app"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="shrink-0 rounded-lg bg-[#0b3a75] px-6 py-3.5 text-center font-bold text-white transition-colors hover:bg-[#09305f]"
+        >
+          회차 신청 바로가기 ↗
+        </a>
+      </div>
+
       <div className="mt-12 space-y-14">
         {PROGRAMS.map((p) => (
           <ProgramSection key={p.id} p={p} />
