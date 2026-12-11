@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PARTNER_ORGS, PROGRAMS, type Course, type Program } from "@/lib/programs";
 import ApplyForm from "./ApplyForm";
+import { APPLY_ORIGIN } from "@/lib/hosting";
 
 export const metadata: Metadata = {
   title: "교육신청 | 단국대학교 간호시뮬레이션센터",
@@ -200,7 +201,16 @@ export default function ApplyPage() {
           신청서를 작성해 주시면 담당자가 확인 후 입력하신 연락처로 안내드립니다.
         </p>
         <div className="mt-6 max-w-2xl">
-          <ApplyForm programs={PROGRAMS.map((p) => ({ id: p.id, code: p.code, label: p.targets.map((t) => t.title).join(" · ") }))} />
+          {APPLY_ORIGIN ? (
+            <a
+              href={`${APPLY_ORIGIN}/apply#apply-form`}
+              className="inline-block rounded-lg bg-[#0b3a75] px-6 py-3.5 text-lg font-bold text-white hover:bg-[#09305f]"
+            >
+              교육 신청서 작성하기 →
+            </a>
+          ) : (
+            <ApplyForm programs={PROGRAMS.map((p) => ({ id: p.id, code: p.code, label: p.targets.map((t) => t.title).join(" · ") }))} />
+          )}
         </div>
       </section>
 

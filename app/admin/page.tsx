@@ -5,6 +5,8 @@ import { listApplications, type ProgramId } from "@/lib/applications";
 import { PROGRAMS } from "@/lib/programs";
 import DeleteButton from "./DeleteButton";
 import LoginForm from "./LoginForm";
+import { redirect } from "next/navigation";
+import { APPLY_ORIGIN } from "@/lib/hosting";
 import { logout } from "./actions";
 
 export const metadata: Metadata = {
@@ -22,6 +24,7 @@ function fmt(iso: string) {
 }
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<{ program?: string }> }) {
+  if (APPLY_ORIGIN) redirect(`${APPLY_ORIGIN}/admin`);
   if (!(await isAdmin())) {
     return (
       <main className="mx-auto max-w-md px-5 py-16">
